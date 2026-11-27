@@ -2,5 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://YOUR-DOMAIN.com/sitemap.xml
-
+Sitemap: https://graciousopticalservices.name.ng/sitemap.xml
