@@ -445,7 +445,6 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-
 /* ==========================================
    GRACIOUS OPTICAL
    APPOINTMENT SECTION REVEAL

@@ -1,3 +1,4 @@
+
 /* =========================================
    GRACIOUS OPTICAL SERVICES
    MAIN JAVASCRIPT
@@ -883,3 +884,150 @@ document.addEventListener("DOMContentLoaded", () => {
   setTimeout(hideLoader, maximumDisplayTime);
 
 })();
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    const overlay = document.getElementById("goSpinOverlay");
+    const closeBtn = document.getElementById("goSpinClose");
+    const spinBtn = document.getElementById("goSpinBtn");
+    const winBox = document.getElementById("goWinBox");
+    const canvas = document.getElementById("goWheelCanvas");
+    const wheelWrap = overlay.querySelector(".go-wheel-wrap");
+    const balloonLayer = document.getElementById("goBalloonLayer");
+    const ctx = canvas.getContext("2d");
+
+    // 6 Slices — Index 0 is the guaranteed winning slice
+    const slices = [
+      { label: "FREE Liquid\nLens Cleaner", color: "#047857", text: "#ffffff" },
+      { label: "15% Off\nDesigner Frames", color: "#b91c1c", text: "#ffffff" },
+      { label: "Free Frame\nAdjustment", color: "#d97706", text: "#ffffff" },
+      { label: "10% Off\nLens Fitting", color: "#1e3a8a", text: "#ffffff" },
+      { label: "Free Microfiber\nCloth", color: "#0f766e", text: "#ffffff" },
+      { label: "Holiday Eye\nCheck Deal", color: "#991b1b", text: "#ffffff" }
+    ];
+
+    const sliceCount = slices.length;
+    const arc = (2 * Math.PI) / sliceCount;
+    const radius = canvas.width / 2;
+
+    // Draw the wheel
+    function drawWheel() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < sliceCount; i++) {
+        const angle = i * arc;
+        ctx.beginPath();
+        ctx.fillStyle = slices[i].color;
+        ctx.moveTo(radius, radius);
+        ctx.arc(radius, radius, radius, angle, angle + arc);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.save();
+        ctx.translate(radius, radius);
+        ctx.rotate(angle + arc / 2);
+        ctx.textAlign = "right";
+        ctx.fillStyle = slices[i].text;
+        ctx.font = "bold 11.5px system-ui, sans-serif";
+
+        const lines = slices[i].label.split("\n");
+        lines.forEach((line, idx) => {
+          const yOffset = (idx - (lines.length - 1) / 2) * 14;
+          ctx.fillText(line, radius - 14, yOffset + 4);
+        });
+        ctx.restore();
+      }
+    }
+
+    drawWheel();
+
+    // Pop up in the center of the page after 1.5 seconds (once per session)
+    if (!sessionStorage.getItem("goSpinSeen")) {
+      setTimeout(() => {
+        overlay.classList.add("active");
+        sessionStorage.setItem("goSpinSeen", "1");
+      }, 6500);
+    }
+
+    closeBtn.addEventListener("click", () => overlay.classList.remove("active"));
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) overlay.classList.remove("active");
+    });
+
+    // Balloon celebration generator
+    function launchBalloons() {
+      const colors = ["#ef4444", "#10b981", "#f59e0b", "#3b82f6", "#ec4899", "#eab308"];
+      for (let i = 0; i < 28; i++) {
+        const balloon = document.createElement("div");
+        balloon.className = "go-balloon";
+        balloon.style.left = Math.random() * 94 + "vw";
+        balloon.style.backgroundColor = colors[i % colors.length];
+        balloon.style.setProperty("--dur", (3.6 + Math.random() * 2.2).toFixed(2) + "s");
+        balloon.style.setProperty("--sway", (Math.random() * 44 - 22).toFixed(0) + "px");
+        balloon.style.animationDelay = (Math.random() * 0.9).toFixed(2) + "s";
+        balloonLayer.appendChild(balloon);
+
+        setTimeout(() => balloon.remove(), 6500);
+      }
+    }
+
+    // Spin logic — rigged cleanly so pointer at top (270deg) always lands on Slice 0
+    let hasSpun = false;
+    spinBtn.addEventListener("click", function () {
+      if (hasSpun) return;
+      hasSpun = true;
+      spinBtn.disabled = true;
+      spinBtn.textContent = "Spinning...";
+
+      // Slice 0 spans 0deg to 60deg (center at 30deg).
+      // Top pointer is at 270deg, so rotating wheel to 240deg places Slice 0 center under the pointer.
+      const fullSpins = 6 * 360;
+      const targetAngle = fullSpins + 240;
+
+      canvas.style.transform = `rotate(${targetAngle}deg)`;
+
+      setTimeout(() => {
+        spinBtn.style.display = "none";
+        wheelWrap.hidden = true;
+        winBox.classList.add("show");
+        launchBalloons();
+      }, 4700);
+    });
+
+    
+  // Collect visitor phone number for Bulk SMS list and forward to your WhatsApp
+    const smsForm = document.getElementById("goSmsLeadForm");
+    const phoneInput = document.getElementById("goVisitorPhone");
+    const statusText = document.getElementById("goSmsStatus");
+
+    if (smsForm) {
+      smsForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        let raw = phoneInput.value.trim().replace(/\s+/g, "");
+
+        // Normalize Nigerian numbers (080... -> +23480...)
+        if (raw.startsWith("0") && raw.length === 11) {
+          raw = "+234" + raw.slice(1);
+        } else if (raw.startsWith("234") && raw.length === 13) {
+          raw = "+" + raw;
+        }
+
+        if (!/^\+234\d{10}$/.test(raw)) {
+          statusText.style.color = "#b91c1c";
+          statusText.textContent = "Please enter a valid 11-digit Nigerian phone number.";
+          return;
+        }
+
+        statusText.style.color = "#047857";
+        statusText.textContent = "✅ Opening WhatsApp to register your number...";
+
+        const msg = encodeURIComponent(
+          `(Gracious Optical Services):\nPhone: ${raw}\nRequest: Congratulations! I won a prize from your website spin wheel. Please add me to the list.`
+        );
+        window.open(`https://wa.me/2347040624596?text=${msg}`, "_blank", "noopener");
+        phoneInput.value = "";
+      });
+    }
+
+
+    
+  });

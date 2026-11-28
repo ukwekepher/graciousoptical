@@ -1607,6 +1607,7 @@
 <!-- END PROMOTIONAL POPUP -->
 
 
+
 <!-- FOOTER -->
 <footer class="footer footer-premium">
 
@@ -1691,6 +1692,57 @@
 
 </footer>
 
+<!-- GRACIOUS OPTICAL SPIN-TO-WIN POPUP -->
+<div class="go-spin-overlay" id="goSpinOverlay" role="dialog" aria-modal="true" aria-labelledby="goSpinTitle">
+  <div class="go-spin-modal">
+    <button class="go-spin-close" id="goSpinClose" type="button" aria-label="Close popup">&times;</button>
+
+    <span class="go-spin-badge">🎄 Christmas Gift Spin</span>
+    <h2 id="goSpinTitle">Spin &amp; Win a Festive Gift!</h2>
+    <p class="go-spin-sub">Tap below for your instant holiday reward from <strong>Gracious Optical Services</strong>.</p>
+
+    <div class="go-wheel-wrap">
+      <div class="go-wheel-pointer"></div>
+      <canvas id="goWheelCanvas" width="270" height="270"></canvas>
+      <div class="go-wheel-hub">SPIN</div>
+    </div>
+
+    <button class="go-spin-btn" id="goSpinBtn" type="button">🎡 Spin the Wheel Now</button>
+
+    <div class="go-win-box" id="goWinBox">
+      <h3>🎉 Congratulations! You Won:</h3>
+      <p><strong>FREE Liquid Lens Wipe Cleaner</strong> at Gracious Optical Services, Asaba!</p>
+      <a class="go-claim-wa"
+         href="https://wa.me/2348138636905?text=Merry%20Christmas%20Gracious%20Optical!%20I%20just%20spun%20your%20website%20wheel%20and%20won%20a%20FREE%20Liquid%20Lens%20Wipe%20Cleaner!%20How%20can%20I%20claim%20it%3F"
+         target="_blank"
+         rel="noopener">
+        Claim Gift on WhatsApp Now
+      </a>
+      <form id="goSmsLeadForm" style="margin-top:10px; text-align:left;">
+        <label for="goVisitorPhone" style="display:block; font-size:12px; font-weight:700; color:#0f172a; margin-bottom:4px;">
+          📩 Enter Phone Number to Receive SMS Confirmation:
+        </label>
+        <div style="display:flex; gap:6px;">
+          <input type="tel"
+                 id="goVisitorPhone"
+                 name="phone"
+                 placeholder="e.g. 08012345678"
+                 required
+                 style="flex:1; padding:10px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px;">
+          <button type="submit"
+                  style="padding:10px 14px; border:none; border-radius:8px; background:#0f172a; color:#fff; font-size:13px; font-weight:700; cursor:pointer;">
+            Send
+          </button>
+        </div>
+        <small id="goSmsStatus" style="display:block; margin-top:5px; font-size:11.5px; color:#047857;"></small>
+      </form>
+
+
+    </div>
+  </div>
+</div>
+
+<div class="go-balloon-layer" id="goBalloonLayer"></div>
 
 
   <a class="whatsapp-float" href="https://wa.me/2348138636905?text=Hello%20Gracious%20Optical%2C%20I%20need%20some%20information." target="_blank" rel="noopener" aria-label="Chat with Gracious Optical on WhatsApp"><span class="wa-icon">◔</span><span>Chat with us</span></a>
