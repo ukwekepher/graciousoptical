@@ -1,4 +1,3 @@
-
 /* =========================================
    GRACIOUS OPTICAL SERVICES
    MAIN JAVASCRIPT
