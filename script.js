@@ -940,17 +940,25 @@ document.addEventListener("DOMContentLoaded", function () {
 
     drawWheel();
 
-    // Pop up in the center of the page after 1.5 seconds (once per session)
-    if (!sessionStorage.getItem("goSpinSeen")) {
+    // Show once per session; the versioned key lets this repaired popup appear for existing sessions.
+    if (!sessionStorage.getItem("goSpinSeen_20261128")) {
       setTimeout(() => {
-        overlay.classList.add("active");
-        sessionStorage.setItem("goSpinSeen", "1");
+        overlay.hidden = false;
+        requestAnimationFrame(() => overlay.classList.add("active"));
+        sessionStorage.setItem("goSpinSeen_20261128", "1");
       }, 6500);
     }
 
-    closeBtn.addEventListener("click", () => overlay.classList.remove("active"));
+    function closeSpinPopup() {
+      overlay.classList.remove("active");
+      setTimeout(() => {
+        overlay.hidden = true;
+      }, 350);
+    }
+
+    closeBtn.addEventListener("click", closeSpinPopup);
     overlay.addEventListener("click", (e) => {
-      if (e.target === overlay) overlay.classList.remove("active");
+      if (e.target === overlay) closeSpinPopup();
     });
 
     // Balloon celebration generator
