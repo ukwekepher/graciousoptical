@@ -1436,7 +1436,7 @@
   .go-spin-overlay {
     position: fixed;
     inset: 0;
-    z-index: 99999;
+    z-index: 1000001;
     background: rgba(10, 18, 30, 0.78);
     backdrop-filter: blur(5px);
     display: flex;
@@ -1460,6 +1460,7 @@
     max-height: calc(100vh - 16px);
     max-height: calc(100dvh - 16px);
     box-sizing: border-box;
+    overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
     background: linear-gradient(165deg, #ffffff 0%, #f4fbf8 100%);
@@ -1468,7 +1469,6 @@
     text-align: center;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
     border: 2px solid #d4af37;
-    overflow: hidden;
     transform: scale(0.92);
     transition: transform 0.35s ease;
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
