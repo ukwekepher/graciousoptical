@@ -585,15 +585,24 @@
     padding: 65px 0;
   }
 
-  .map-wrap {
-    height: 300px;
+  .contact-map-premium {
+    height: auto;
   }
 
-  .map-link {
-    top: 16px;
-    right: 16px;
-    bottom: auto;
-    left: 16px;
+  .contact-map-premium iframe {
+    height: 280px;
+    flex: none;
+  }
+
+  .contact-map-premium .map-link {
+    position: static;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 12px;
+    box-sizing: border-box;
     text-align: center;
   }
 
