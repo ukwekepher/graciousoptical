@@ -1724,3 +1724,49 @@
       opacity: 0;
     }
   }
+
+
+
+/* =========================================
+   MOBILE GOOGLE MAPS BUTTON
+========================================= */
+
+.map-wrap {
+    position: relative;
+}
+
+.map-wrap .map-link {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    visibility: visible !important;
+    opacity: 1 !important;
+    z-index: 20;
+}
+
+/* MOBILE VIEW */
+@media screen and (max-width: 768px) {
+
+    .map-wrap {
+        position: relative;
+        width: 100%;
+    }
+
+    .map-wrap .map-link {
+        display: flex !important;
+        position: absolute;
+        bottom: 12px;
+        left: 12px;
+        right: 12px;
+        width: auto;
+        min-height: 44px;
+        padding: 12px 10px;
+        font-size: 12px;
+        text-align: center;
+        justify-content: center;
+        white-space: normal;
+        visibility: visible !important;
+        opacity: 1 !important;
+        z-index: 30;
+    }
+}
